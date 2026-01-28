@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>บทเรียนที่ 4</title>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Sarabun', sans-serif; 
+            line-height: 1.6;
+            background-color: #f4f4f4;
+        }
+
+        header {
+            background-image: url("background.png"); 
+            background-size: cover;
+            background-position: center center;
+            background-repeat: no-repeat;
+            height: 0;
+            padding-bottom: 22.83%;
+            position: relative;
+        }
+        
+        header h1 {
+            font-size: 2.5em;
+            margin: 0;
+            padding-bottom: 10px;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        nav {
+            background-color: #e059b3; 
+            padding: 10px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            text-align: center;
+        }
+
+        nav ul li {
+            display: inline;
+            margin: 0 15px;
+        }
+
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: bold;
+            padding: 5px 10px;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+
+        nav a:hover {
+            background-color: #a94287; 
+        }
+
+        main {
+            max-width: 1000px;
+            margin: 20px auto;
+            padding: 20px;
+            background: #fff;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            border-radius: 8px;
+        }
+
+        main h2 {
+            color: #d9534f;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+            margin-top: 0;
+        }
+
+        main h3 {
+            color: #5cb85c;
+            margin-top: 25px;
+        }
+
+        .lesson-content {
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .lesson-header {
+            
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid #f0f0f0;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .lesson-header h2 {
+            flex: 1;
+            font-size: 2em;
+            color: #f13f09;
+            min-width: 200px;
+        }
+
+        .lesson-text {
+            font-size: 1.1em;
+            line-height: 1.8;
+            color: #555;
+            margin-bottom: 20px;
+        }
+
+        .lesson-section {
+            background: #f9f9f9;
+            padding: 20px;
+            border-left: 5px solid;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+
+        
+        .lesson-section.section1 {
+            border-left-color: #f5576c; 
+            background: rgba(245, 87, 108, 0.05);
+        }
+
+        .lesson-section h3 {
+            color: #f54510;
+            margin-bottom: 10px;
+            font-size: 1.3em;
+        }
+
+        .lesson-section p {
+            color: #666;
+            line-height: 1.6;
+        }
+        
+        .lesson-section ul {
+            list-style: disc; 
+            margin-left: 20px;
+            padding-left: 0;
+            color: #333; 
+        }
+
+        .lesson-section ul li {
+            margin-bottom: 5px;
+            line-height: 1.5;
+            color: #1a4d00; 
+        }
+        
+        .nav-footer {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .back-btn, .next-btn {
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            font-family: 'Sarabun', sans-serif;
+            text-decoration: none; 
+            display: inline-block;
+            flex-grow: 1;
+            text-align: center;
+        }
+        
+        .back-btn {
+            background: #e059b3;
+        }
+        
+        .back-btn:hover {
+            background: #a94287;
+            transform: scale(1.02);
+        }
+        
+        .next-btn {
+            background: #5cb85c; 
+        }
+
+        .next-btn:hover {
+            background: #3f8f3f;
+            transform: scale(1.02);
+        }
+        
+       
+        .lesson-container {
+            display: flex;
+            gap: 33px; 
+            flex-wrap: wrap; 
+        }
+
+        .lesson-main-content {
+            flex: 3; 
+            min-width: 60%; 
+        }
+
+        .lesson-sidebar {
+            flex: 1; 
+            background-color: #e7a681; 
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            align-self: flex-start; 
+            margin-top: 0;
+        }
+
+        .lesson-sidebar h3 {
+            color: #d63031; 
+            margin-top: 0;
+            padding-bottom: 5px;
+            border-bottom: 2px solid #ce2600;
+            font-size: 1.2em; 
+        }
+
+        @media (max-width: 900px) {
+            .lesson-container {
+                flex-direction: column;
+            }
+            .lesson-main-content,
+            .lesson-sidebar {
+                flex: auto;
+                min-width: 100%;
+                margin-top: 15px;
+            }
+            .lesson-sidebar {
+                margin-top: 15px;
+            }
+            .nav-footer {
+                flex-direction: column;
+            }
+        }
+
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background-color: #333;
+            color: #fff;
+            margin-top: 20px;
+        }
+        .footer-container {
+    display: flex;
+    justify-content: space-between;
+    max-width: 1000px;
+    margin: 0 auto;
+    flex-wrap: wrap;
+}
+.footer-column {
+    margin-bottom: 20px;
+    min-width: 100px;
+}
+
+.footer-column h4 {
+    color: #ffffff;
+    margin-bottom: 15px;
+    font-size: 1.1rem;
+}
+
+.footer-column ul {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-column ul li {
+    margin-bottom: 8px;
+    font-size: 0.9rem;
+    color: #cccccc;
+}
+
+.grade-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    font-size: 0.9rem;
+    color: #cccccc;
+}
+
+.footer-logo {
+    max-width: 150px;
+    margin-top: 10px;
+}
+.footer-links {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-links li {
+    margin-bottom: 8px;
+}
+
+.footer-links li a {
+    text-decoration: none; 
+    color: #cccccc;       
+    font-size: 0.9rem;
+    transition: color 0.3s ease; 
+}
+
+
+.footer-links li a:hover {
+    color: #ffffff;     
+    text-decoration: underline; 
+}
+    </style>
+</head>
+<body>
+    <header>
+        <h1></h1>
+    </header>
+    
+    <nav>
+        <ul>
+            
+        </ul>
+    </nav>
+    
+    <main>
+        <div id="lessonContent1" class="lesson-content active">
+            <div class="lesson-header">
+                <h2>การเขียนโปรแกรมในแบบที่คอมพิวเตอร์เข้าใจได้</h2>
+            </div>
+            
+            <p class="lesson-text">
+                คอมพิวเตอร์เป็นอุปกรณ์ที่สร้างขึ้นมาเพื่อใช้ ”แก้ปัญหา“ ที่ซับซ้อน ยุ่งยาก หรือเป็น ปัญหาที่ทำงานแบบซ้ำๆ ให้กับพวกเรา แต่คอมพิวเตอร์จะไม่สามารถแก้ปัญหาได้เลย ถ้ามันไม่รู้วิธีการว่าจะแก้ปัญหาต่างๆ เหล่านั้นได้อย่างไร
+                ในบทนี้จะมาทำความเข้าใจและเรียนรู้วิธีการว่า จะทำอย่างไรให้คอมพิวเตอร์สามารถเข้าใจ และแก้ปัญหาให้กับเราได้อย่างถูกต้อง รวดเร็ว และแม่นยำ
+            </p>
+        </div>
+        <div class="lesson-section section1">
+                        <h3>การตีโจทย์ปัญหาไปเป็นภาษาคอมพิวเตอร์ (Problem Solving)</h3>
+                        <p>การตีโจทย์ปัญหาไปเป็นภาษาคอมพิวเตอร์เรียกว่า ”ศาสตร์แห่งการแก้ปัญหา หรือ Problem Solving“ เป็นวิธีการทำความเข้าใจเกี่ยวกับปัญหาต่างๆ แล้วแปลงไปเป็นภาษาที่คอมพิวเตอร์เข้าใจ และแก้ปัญหาให้กับเราได้ สำหรับวิธีการที่ใช้แปลงจากปัญหาต่างๆ ไปเป็นภาษาคอมพิวเตอร์นิยมเรียกว่า
+                        ”อัลกอริทีม (Algorithm)“ เป็นวิธีการจำแนก และแยกย่อยปัญหาออกเป็นขั้นเป็นตอนอย่างเป็นระบบโดยพิจารณาตั้งแต่ข้อมูลที่ใช้ประมวลผล วิธีการคำนวณ และเอาต์พุตที่ต้องการ</p>
+                        <b>อัลกอริทึมที่ดีต้องประกอบไปด้วย</b>
+                        <p>1.มีการแบ่งย่อยปัญหา และมีลำดับการทำงานที่ชัดเจน</p>
+                        <p>2.ปัญหาเป็นเหตุเป็นผลที่สามารถพิสูจน์ได้</p>
+                        <p>3.ภาษาที่ใช้อธิบายต้องไม่ซับซ้อนและเข้าใจง่าย</p>
+                        <p>4.ลดความกำกวม และการตีความที่ต่างกันให้เหลือน้อยที่สุด</p>
+                        <p>ตัวอย่างเช่น ”ถ้านักเรียนไม่เข้าเรียนวิชาคณิตศาสตร์ จะไม่มีสิทธิ์สอบปลายภาค“ จะเห็นได้ว่าประโยคดังกล่าวสามารถสร้างเป็นอัลกอริทึมได้คือ มีการแยกย่อยปัญหา มีการจัดลำดับการทำงาน แต่ยังมีความกำกวมอยู่ ซึ่งอธิบายได้ดังนี้</p>
+                        <p>1. ถ้านักเรียนไม่เข้าเรียนวิชาคณิตศาสตร์ เป็นปัญหาย่อยที่ 1 ส่งผลให้</p>
+                        <p>2. นักเรียนจะไม่มีสิทธิ์สอบปลายภาค เป็นปัญหาย่อยที่ 2</p>
+                        <p>3. ถ้านักเรียน... → จะไม่มี...เป็นเหตุเป็นผล และลำดับการทำงาน</p>
+                    </div>
+                    <div class="lesson-section section1">
+                        <h3>อัลกอริทึมและโฟลว์ชาร์ต (Algorithm and Flowchart)</h3>
+                        <p>เพื่อให้เข้าใจความสัมพันธ์ระหว่างอัลกอริทึมและโฟลว์ชาร์ตได้ชัดเจนมากยิ่งขึ้น ผู้เขียนจะขอขยายความเพิ่มเติมดังนี้</p>
+                        <b>อัลกอริทีมการต้มบะหมี่กึ่งสำเร็จรูป</b>
+                        <p>ลองมาทำความเข้าใจอัลกอริทึมอีกสักตัวอย่างหนึ่ง ที่เกี่ยวข้องกับการดำเนินชีวิตในปัจจุบันของเราเกือบทุกๆ คน นั่นคือ ประสบการณ์เกี่ยวกับการต้มบะหมี่กึ่งสำเร็จรูป (คนไทยติดกับคำว่า ต้มมาม่า) ซึ่งเมื่อเขียนเป็นอัลกอริทีมจะมีขั้นตอนดังนี้</p>
+                   
+      <style>
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  table, th, td {
+    border: 1px solid black;
+  }
+  th, td {
+    padding: 10px;
+    text-align: left;
+  }
+  th {
+    background-color: #f2f2f2;
+  }
+</style>              
+<table>
+  <tr>
+    <th>ขั้นตอน</th>
+    <th>ตำอธิบาย</th>
+  </tr>
+  <tr>
+    <td>1</td>
+    <td>เทบะหมี่กึ่งสำเร็จรูปลงในน้ำ แล้วนำไปต้มจนเดือด</td>
+  </tr>
+  <tr>
+    <td>2</td>
+    <td>เมื่อบะหมี่สุกแล้ว เทน้ำที่ต้มบะหมี่ทิ้ง เพื่อเป็นการเทแว็กซ์ (Wax) ผสมผงชูรสที่เป็นสารพิษทิ้ง</td>
+  </tr>
+  <tr>
+    <td>3</td>
+    <td>ต้มน้ำสะอาดจนเดือดและใส่เส้นบะหมี่ที่ต้มสุก แล้วปิดไฟทันที</td>
+  </tr>
+  <tr>
+    <td>4</td>
+    <td>ใส่เครื่องปรุงในขณะที่น้ำยังร้อน (ผงชูรสในเครื่องปรุงจะได้ไม่กลายเป็นสารพิษ)</td>
+  </tr>
+  <tr>
+    <td>5</td>
+    <td>ถ้าเป็นบะหมี่ชนิดแห้ง ให้เทน้ำครั้งที่สองออก แล้วก็ปรุงรสตามปกติ</td>
+  </tr>
+  <tr>
+    <td>6</td>
+    <td>รับประทาน</td>
+  </tr>
+</table>
+<p>จากอัลกอริทีมการต้มบะหมี่กึ่งสำเร็จรูปซึ่งมีทั้งหมด 5 ขั้นตอน (ไม่รวมรับประทาน) โดยในแต่ละ ขั้นตอนจะมีรายละเอียดการดำเนินงานที่แตกต่างกัน แม้ว่าแต่ละขั้นตอนจะมีรายละเอียดการแก้ปัญหาที่แตกต่างกัน
+     แต่ทั้ง 5 ขั้นตอนต้องมีความสัมพันธ์และสอดรับกันเป็นอย่างดี มิเช่นนั้นบะหมี่กึ่งสำเร็จรูป ที่ผ่านการต้มอาจจะให้โทษมากกว่าให้ประโยชน์ต่อผู้รับประทานนั่นเอง</p>
+ </div>
+ <div class="lesson-section section1">
+                        <h3>การเขียนโฟลว์ชาร์ต (Flowchart)</h3>
+                        <p>โฟลว์ชาร์ตหรือผังงาน เป็นวิธีการที่ใช้อธิบายอัลกอริทึมอย่างเป็นขันตอน โดยอาศัยรูปภาพและ สัญลักษณ์ (Symbol) ในหนังสือเล่มนี้จะกล่าวเฉพาะสัญลักษณ์ที่นิยมใช้กันโดยทั่วไป ซึ่งมีทั้งหมด 5 แบบ ดังนี้</p>
+<style>
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  table, th, td {
+    border: 1px solid black;
+  }
+  th, td {
+    padding: 10px;
+    text-align: left;
+  }
+  th {
+    background-color: #f2f2f2;
+  }
+</style>              
+<table>
+  <tr>
+    <th>ชื่อสัญลักษณ์</th>
+    <th>สัญลักษณ์</th>
+    <th>ความหมาย</th>
+  </tr>
+  <tr>
+    <td>วงกลมหรือวงรี</td>
+    <td><img src="Start.png" alt="(Start/Stop)" width="100"></td>
+    <td>ใช้สำหรับระบุเป็นจุดเริ่มต้น (Start) และจุดสิ้นสุด (Stop) ของโปรแกรมใช้สำหรับระบุเป็นจุดเริ่มต้น (Start) และจุดสิ้นสุด (Stop) ของโปรแกรม</td>
+  </tr>
+  <tr>
+    <td>สี่เหลี่ยมด้านขนาน</td>
+    <td><img src="Input.png" alt="(Input/Output)" width="100"></td>
+    <td>ใช้สำหรับระบุเป็นอินพุตหรือเอาต์พุต (1/0) ระหว่าง ผู้ใช้งานกับคอมพิวเตอร์หรือโปรแกรม</td>
+  </tr>
+  <tr>
+    <td>สี่เหลี่ยมผืนผ้า</td>
+    <td><img src="Process.png" alt="(Process)" width="100"></td>
+    <td>ใช้สำหรับการคำนวณหรือประมวลผล (Process) ของคอมพิวเตอร์</td>
+  </tr>
+  <tr>
+    <td>สี่เหลี่ยมขนมเปียกปูน</td>
+    <td><img src="Decision.png" alt="(Decison)" width="100"></td>
+    <td>ใช้สำหรับระบุทางเลือกหรือเงื่อนไขในกรณีที่เกิดการ ตัดสินใจมากกว่า 1 เส้นทาง</td>
+  </tr>
+  <tr>
+    <td>ลูกศร</td>
+    <td><img src="Direction.png" alt="(Direction)" width="100"></td>
+    <td>ใช้สำหรับระบุถึงทิศทางการทำงานของโปรแกรม (ขึ้น ลง ซ้าย หรือขวา)</td>
+  </tr>
+</table>
+<p>สำหรับขั้นตอนการเขียนโฟลว์ชาร์ตจะเริ่มต้นด้วยสัญลักษณ์รูปวงรี และเขียนข้อความข้างในวงรีดังกล่าวว่า ”เริ่มต้น หรือ Star!“ ซึ่งบ่งบอกว่าโปรแกรมเริ่มต้น ณ จุดนี้ ขั้นตอนถัดไปโปรแกรม ส่วนใหญ่จะพิมพ์ข้อความออกทางจอภาพ เพื่อบอกให้ผู้ใช้งานทราบว่าจะโต้ตอบกับโปรแกรมอย่างไร 
+    ซึ่งจะใช้สัญลักษณ์สี่เหลี่ยมด้านขนาน เมื่อรับข้อมูลเข้ามาในโปรแกรมแล้วต้องการคำนวณ ให้ใช้สัญลักษณ์สี่เหลี่ยมผืนผ้า และถ้าเกิดการตัดสินใจมากกว่า 1 ทางเลือกในโปรแกรม ให้ใช้สัญลักษณ์สี่เหลี่ยมขนมเปียกปูน โดยแต่ละขั้นตอนจะเชื่อมต่อด้วยลูกศร เพื่อบ่งบอกทิศทางของโปรแกรม
+     สุดท้ายจะต้องจบ ด้วยสัญลักษณ์วงรีที่มีข้อความว่า ”หยุด หรือ Stop“ เสมอ เพื่อบอกว่าโปรแกรมจบการทำงานแล้ว
+</p>
+<b>ตัวอย่างการเขียนโฟลว์ชาร์ต</b>
+<p> เมื่อเด็กชายกลับมาจากโรงเรียนแล้ว เข้าต้องทำการบ้านให้เสร็จก่อน แล้วจึงจะเล่นเกมได้</p>
+<div style="text-align: center; margin: 20px 0;">
+        <img src="โฟลว์ชาร์ต.jpg" alt="Programming Languages" style="max-width: 30%; height: auto; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.1);">
+            </div>
+<p>1.โฟลว์ชาร์ตเริ่มต้นจากเด็กชายทวีกลับมาจากโรงเรียนแล้ว และเริ่มทำการบ้าน</p>
+<p>2.ถ้าการบ้านที่เขาทำยังไม่เสร็จเรียบร้อย</p>
+<p>3.เขาจะไม่ได้รับอนุญาตให้เล่นเกมของเขาได้ เขาต้องทำการบ้านต่อไปเรื่อยๆ</p>
+<p>4.เมื่อเวลาผ่านไป เขาทำการบ้านเสร็จแล้วจึงจะเล่นเกมได้</p>
+<p>5.และโปรแกรมก็จะจบการทำงาน เมื่อเขาได้เล่นเกม</p>
+                    </div>
+<div class="lesson-section section1">
+                <h3>การเขียนซูโดโค้ด (Pseudo Code)</h3>
+             <p>จากที่กล่าวมาแล้วว่า การออกแบบอัลกอริทีมด้วยซูโดโค้ดจะเหมือนกับการเขียนสคริปต์เพื่อแก้ไข ปัญหาของโปรแกรมไปทีละบรรทัด เรียงต่อเนื่องกันไปจนกว่าปัญหาที่กำลังพิจารณาจะถูกแก้ไขจนหมดสิ้น
+                 โดยซูโดโค้ดหรือรหัสเทียม จะมีคำสั่งมาตรฐานให้ผู้เขียนสามารถนำไปใช้ได้ดังต่อไปนี้</p>
+                 <style>
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  table, th, td {
+    border: 1px solid black;
+  }
+  th, td {
+    padding: 10px;
+    text-align: left;
+  }
+  th {
+    background-color: #f2f2f2;
+  }
+</style>              
+<table>
+                 <tr>
+    <th>คำสั่ง</th>
+    <th>คำอธิบาย</th>
+  </tr>
+  <tr>
+    <td>อินพุต (Input)</td>
+    <td>อินพุตที่ป้อนให้กับโปรแกรมคืออะไร</td>
+  </tr>
+  <tr>
+    <td>เอาต์พุต (Output)</td>
+    <td>เอาต์พุดที่ต้องการคืออะไร</td>
+  </tr>
+  <tr>
+    <td>อ่านค่า (Read)</td>
+    <td>อ่านข้อมูลเข้ามาประมวลผล</td>
+  </tr>
+  <tr>
+    <td>เขียน (Write)</td>
+    <td>แสดงผลข้อมูล</td>
+  </tr>
+  <tr>
+    <td>กำหนดให้ (Set)</td>
+    <td>กำหนดค่าให้กับตัวแปรต่าง ๆ ในโปรแกรม</td>
+  </tr>
+  <tr>
+    <td>เคลียร์ค่าข้อมูล (Reset)</td>
+    <td>เคลียร์ค่าข้อมูลของตัวแปรให้เป็น 0</td>
+  </tr>
+  <tr>
+    <td>คำนวณหรือประมวลผล (Compute/Calculate)</td>
+    <td>คำนวณหรือประมวลผลข้อมูล</td>
+  </tr>
+  <tr>
+    <td>บวกค่า ลบ คูณ และหาร (Add/Sub/Multiply/Divide)</td>
+    <td>หาผลรวม/ลบ/คูณ หรือผลหารของข้อมูล</td>
+  </tr>
+  <tr>
+    <td>ทำ...จนกระทั่ง (Do...while)</td>
+    <td>ทำจนกว่าเงื่อนไขเป็นเท็จ</td>
+  </tr>
+  <tr>
+    <td>ทำจนกว่า... (While)</td>
+    <td>ทำจนกว่าเงื่อนไขจะเป็นจริง </td>
+  </tr>
+  <tr>
+    <td>ถ้า...แล้ว... (If.…then...)</td>
+    <td>ถ้าเงื่อนไขเป็นจริงจะทำหลัง then</td>
+  </tr>
+  <tr>
+    <td>ในกรณีที่... (Case...end)</td>
+    <td>เลือกทำเงื่อนไขใดเงื่อนไขหนึ่ง</td>
+  </tr>
+  <tr>
+    <td>เรียก... (Call)</td>
+    <td>เรียกฟังก์ชันให้ทำงาน</td>
+  </tr>
+  <tr>
+    <td>กลับ (Return)</td>
+    <td>สั่งให้กลับจากฟังก์ชัน</td>
+  </tr>
+  <tr>
+    <td>จบ (End)</td>
+    <td>จบโปรแกรม</td>
+  </tr>
+</table>
+<p>จากคำสั่งมาตรฐานที่แสดงในตาราง ผู้เขียนโปรแกรมไม่จำเป็นต้องจดจำทุกคำ เพราะการเขียน ซูโดโค้ดไม่มีรูปแบบหรือข้อกำหนดที่ตายตัว ดังนั้น ขอให้ผู้เขียนโปรแกรมเขียนซูโดโค้ดให้ครอบคลุมและตอบโจทย์ที่ต้องการให้ครบถ้วนก็เพียงพอแล้ว 
+    จากประสบการณ์ที่ผ่านมาผู้เขียนเห็นว่าโปรแกรมเมอร์ส่วนมากนิยมเขียนอัลกอริทีมด้วยโฟลว์ชาร์ตมากกว่าซูโดโค้ด เนื่องจากทำความเข้าใจได้ง่ายกว่านั่นเอง</p>
+    <b>ตัวอย่างการเขียนซูโดโค้ด</b>
+    <p>เมื่อเด็กชายทวีกลับมาจากโรงเรียนแล้ว เขาต้องทำการบ้านให้เสร็จก่อน แล้วจึงจะเล่นเกมได้ (เหมือนในตัวอย่างที่ 2 ของการเขียนด้วยโฟลว์ชาร์ต)</p>
+    <style>
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  table, th, td {
+    border: 1px solid black;
+  }
+  th, td {
+    padding: 10px;
+    text-align: left;
+  }
+  th {
+    background-color: #f2f2f2;
+  }
+</style>              
+<table>
+    <tr>
+    <th>อัลกอรึทึม : ตรวจสอบการทำการบ้าน และการเล่นเกมของเด็กชายทวี</th>
+  </tr>
+     <tr>
+    <td><p><b>อินพุต</b>: การบ้าน</p>
+   <p><b>เอาต์พุต</b> : เล่นเกมได้</p>
+    <p><b>ทำ</b> การบ้าน</p>
+            <p>ทำการบ้าน</p>
+        <p><b>จนกระทั่ง</b> การบ้านเสร็จหรือยัง? ถ้ายังให้กลับไปทำให้เสร็จ (กลับไป "ทำ การบ้าน" บรรทัดที่3)</p>  
+        <p><b>พิมพ์</b> ข้อความออกจอภาพ "คุณภาพสามารถเล่นเกมได้"</p>
+        <p><b>จบ</b>  </p>
+</td>
+  </tr>
+</table>
+                    <h3>ซูโดโค้ดกับโฟลว์ชาร์ตแบบไหนดีกว่ากัน</h3>
+                    <p>สังเกตว่า ถ้าโปรแกรมซับซ้อนขึ้นเรื่อยๆ การเขียนแบบซูโดโค้ดจะมีความยุ่งยากกว่าแบบโฟลว์ชาร์ต (โฟลว์ชาร์ตจะใช้พื้นที่ในการเขียนสัญลักษณ์ตามความซับซ้อนของโปรแกรม)
+                    แต่จะมีข้อดีในเรื่องการประหยัดเนื้อที่ในการอธิบายอัลกอริทีม และประการสำคัญคือ ซูโดโค้ดมีความใกล้ชิดกับตัวภาษามากกว่าโฟลว์ชาร์ตมาก 
+                       ดังนั้น ผู้ที่ชำนาญในการเขียนโปรแกรมดีแล้วนิยมเขียนด้วยซูโดโค้ดแต่สำหรับผู้เริ่มต้นเขียนโปรแกรม ผู้เขียนแนะนำให้ใช้โฟลว์ชาร์ตจะได้ผลที่ดีกว่าการใช้ซูโดโค้ด</p>
+                    </p>
+                    <h3>ข้อดีของการแปลงซูโดโค้ด</h3>
+                     <p> สำหรับการแปลงซูโดโค้ดไปเป็นภาษาไพธอนทำได้เช่นเดียวกับโฟลว์ชาร์ต แต่เป็นที่น่าสังเกตว่า ซูโดโค้ดจะแปลงได้ง่ายกว่าโฟลว์ชาร์ตมาก เนื่องจากรูปแบบภาษามีความใกล้เคียงกัน ไม่ต้องตีความหมายจากภาพไปเป็นภาษาไพธอนเหมือนกับโฟลว์ชาร์ต
+                    </p>
+                </div>
+             </div>
+             <div class="lesson-section section1">
+                <h3>การแปลงโฟลว์ชาร์ตและซูโดโค้ด (Converting flowchart and pseudo)</h3>
+             <p>จากตัวอย่างที่ 1 ตรวจสอบการไปโรงเรียนสายของเด็กชายทวี สามารถถอดรูปจากโฟลว์ชาร์ตให้กลายเป็นโปรแกรมภาษาไพธอนได้ดังนี้</p> 
+             <h3>โฟลว์ชาร์ต</h3>
+             <div style="text-align: center; margin: 20px 0;">
+        <img src="โฟลว์ชาร์ต2.jpg" alt="Programming Languages" style="max-width: 30%; height: auto; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.1);">
+            </div>
+        <h3>โปรแกรม</h3>
+        <p>1.# Check out the boys’ school line</p>
+        <p>2.Time = float(intput(”Enter your time =“))</p>
+        <p>3.if Time > 7.0 then</p>
+        <p>5.print(”Your are late“)</p>
+        <p>4.else print(”Your aren‘t late“)</p>
+        <p>6.</p>
+        <hr>
+        <p>1.(วงรีที่มีข้อความ Start) โปรแกรมเริ่มต้นการทำงาน ในส่วนนี้ผู้เขียนโปรแกรมอาจจะเขียนคำอธิบายโปรแกรม เพื่อบอกว่าโปรแกรมดังกล่าวทำงานอะไร โดยคำอธิบายจะอยู่หลังเครื่องหมาย ’#?หมายถึง ไพธอนจะไม่แปลความหมาย 
+            2.(สี่เหลี่ยมด้านขนาน) จากโฟลว์ชาร์ตจะถูกแปลงเป็นคำสั่ง input ที่รับข้อมูลเข้ามาเป็นชนิดจำนวนจริง (float)
+            3.(สี่เหลี่ยมขนมเปียกปูน) จะถูกแปลงเป็นคำสั่งตรวจสอบเงื่อนไข (if..then) ว่า ถ้า Time มากกว่า 7.0 จริง โปรแกรมจะทำงานหลังคำสั่ง then ในขั้นตอนที่
+            5.จะพิมพ์ข้อความว่า ”You are late“ แต่ถ้า Time น้อยกว่าหรือเท่ากับ 7.0 จะทำในขั้นตอนที่
+            4.ซึ่งเมื่อแปลงจากโฟลว์ชาร์ตมาเป็นโปรแกรมจะอยู่หลังคำสั่ง else นั่นคือ โปรแกรมจะพิมพ์ข้อความว่า ”You aren‘t late“
+        6.(วงรีที่มีข้อความ Stop) เมื่อสิ้นสุดแล้วโปรแกรมจะจบการทำงาน</p>
+        <div style="text-align: center; margin: 20px 0;">
+        <img src="โฟลว์ชาร์ต3.jpg" alt="Programming Languages" style="max-width: 30%; height: auto; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.1);">
+            </div>
+             </div>
+            <div class="lesson-sidebar">
+                    <h3>สรุปท้ายบท</h3>
+                    <p style="font-size: 0.95em; color: #333;">
+                         ขั้นตอนการเขียนโปรแกรมที่ถูกต้องจะเริ่มต้นจากการศึกษาปัญหาให้ชัดเจนเสียก่อน จากนั้นให้แปลงปัญหาเหล่านั้นไปยังระบบคอมพิวเตอร์ เพื่อให้ระบบคอมพิวเตอร์เข้าใจกระบวนการในการแก้ปัญหา ซึ่งนิยมเรียกว่า ”อัลกอริทึม“
+                    สำหรับวิธีการอธิบายอัลกอริทึมที่นิยมกันทำได้ 2 แบบคือ อธิบายอัลกอริทึม ด้วยโฟลว์ชาร์ตและซูโดโค้ด ซึ่งแต่ละวิธีมีข้อดีและข้อเสียต่างกัน แต่โดยสรุปแล้ว สำหรับผู้เริ่มต้นควรใช้โฟลว์ชาร์ตให้ชำนาญเสียก่อน แต่เมื่อมีประสบการณ์ในการเขียนโปรแกรมมากแล้ว จึงค่อยทดลองเขียนด้วยซูโดโค้ดแทน</p>
+            </div>
+            <div class="nav-footer">
+                <a href="Examination.html" class="back-btn">แบบทดสอบหลังเรียน ➡️</a>
+            </div> 
+        </div>
+    </main>
+
+    <footer class="site-footer">
+    <div class="footer-container">
+        <div class="footer-column">
+            <h4>บทเรียน</h4>
+            <ul class="footer-links">
+                <li><a href="lesson1.html">วิทยาการคำนวณ วิชาใหม่ที่ทุกคนต้องการเรียน </a></li>
+                <li><a href="lesson2.html">คอมพิวเตอร์เบื้องต้นก่อนเขียนโปรแกรม</a></li>
+                <li><a href="lesson3.html">การเตรียมซอฟต์แวณ์สำหรับระบบคออมพิวเตอร์</a></li>
+                <li><a href="lesson4.html">การเขียนโปรแกรมในรูปแบบคอมพิวเตอร์เข้าใจได้</a></li>
+            </ul>
+        </div>
+        <div class="footer-column contact-info">
+            <strong>ช่องทางการติดต่อ</strong>
+            <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+<div class="contact-info">
+    <a href="https://www.facebook.com/share/1BnGeefrq3/?mibextid=wwXIfr" target="_blank" style="text-decoration: none; color: #1877F2; font-size: 20px;">
+        <i class="fab fa-facebook"></i> ติดตามเราบน Facebook
+    </a>
+</div>
+            <div class="related-sites">
+                <p>โลโก้ผู้จัดทำ</p>
+                <img src="โลโก้.png" alt="SciMath Logo" class="footer-logo">
+            </div>
+        </div>
+    </div>
+</footer>
+
+
+</body>
+</html>

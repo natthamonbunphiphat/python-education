@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <title>แบบทดสอบออนไลน์</title>
+    <style>
+        body { font-family: sans-serif; line-height: 1.6; padding: 20px; background-color: #f4f4f4; }
+        .quiz-container { max-width: 600px; margin: auto; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        .question { font-weight: bold; margin-bottom: 10px; }
+        .options { margin-bottom: 20px; }
+        button { background: #28a745; color: white; border: none; padding: 10px 20px; cursor: pointer; border-radius: 5px; }
+        button:hover { background: #218838; }
+        #result { margin-top: 20px; font-weight: bold; color: #007bff; }
+    </style>
+</head>
+<body>
+
+<div class="quiz-container">
+    <h2>แบบทดสอบหลังเรียน</h2>
+    
+    <form id="quizForm">
+        <div class="question">1. คำสั่งใดใช้สำหรับแสดงผลข้อมูลออกทางหน้าจอในภาษา Python?</div>
+        <div class="options">
+            <input type="radio" name="q1" value="a"> ก. out() <br>
+            <input type="radio" name="q1" value="b"> ข. display() <br>
+            <input type="radio" name="q1" value="c"> ค. input() <br>
+            <input type="radio" name="q1" value="d"> ง. print() 
+        </div>
+
+        <div class="question">2. ข้อใดเป็นการตั้งชื่อตัวแปรที่ถูกต้องตามกฎของ Python?</div>
+        <div class="options">
+            <input type="radio" name="q2" value="a"> ก. class <br>
+            <input type="radio" name="q2" value="b"> ข. 2nd_value <br>
+            <input type="radio" name="q2" value="c"> ค. _user_name<br>
+            <input type="radio" name="q2" value="d"> ง. 1my-variable
+        </div>
+        <div class="question">3. หากต้องการเก็บข้อมูลชื่อของนักเรียน ควรใช้ชนิดข้อมูล (Data Type) ใด?</div>
+        <div class="options">
+            <input type="radio" name="q3" value="a"> ก. bool <br>
+            <input type="radio" name="q3" value="b"> ข. int <br>
+            <input type="radio" name="q3" value="c"> ค. float<br>
+            <input type="radio" name="q3" value="d"> ง. str
+        </div>
+        <div class="question">4. สัญลักษณ์ใดใช้สำหรับการเปรียบเทียบว่า 'เท่ากับ' ในเงื่อนไข if?</div>
+        <div class="options">
+            <input type="radio" name="q4" value="a"> ก. = <br>
+            <input type="radio" name="q4" value="b"> ข. != <br>
+            <input type="radio" name="q4" value="c"> ค. ==<br>
+            <input type="radio" name="q4" value="d"> ง. ===
+        </div>
+         <div class="question">5. โครงสร้างการทำซ้ำชนิดใดที่เหมาะสำหรับกรณีที่ทราบจำนวนรอบที่แน่นอน?</div>
+        <div class="options">
+            <input type="radio" name="q5" value="a"> ก. while loop <br>
+            <input type="radio" name="q5" value="b"> ข. for loop <br>
+            <input type="radio" name="q5" value="c"> ค. if-else<br>
+            <input type="radio" name="q5" value="d"> ง. repeat-until
+        </div>
+        <div class="question">6. ผลลัพธ์ของคำสั่ง print(10 // 3) คืออะไร?</div>
+        <div class="options">
+            <input type="radio" name="q6" value="a"> ก. 3 <br>
+            <input type="radio" name="q6" value="b"> ข. Error <br>
+            <input type="radio" name="q6" value="c"> ค. 3.3333<br>
+            <input type="radio" name="q6" value="d"> ง. 1
+        </div>
+        <div class="question">7. ข้อใดอธิบายความหมายของ 'Algorithm' ได้ถูกต้องที่สุด?</div>
+        <div class="options">
+            <input type="radio" name="q7" value="a"> ก. การเขียนโปรแกรมด้วยภาษาคอมพิวเตอร์<br>
+            <input type="radio" name="q7" value="b"> ข. อุปกรณ์คอมพิวเตอร์ที่มีความเร็วสูง <br>
+            <input type="radio" name="q7" value="c"> ค. การตกแต่งหน้าจอโปรแกรมให้สวยงาม<br>
+            <input type="radio" name="q7" value="d"> ง. ขั้นตอนวิธีในการแก้ปัญหาอย่างเป็นระบบ
+        </div>
+        <div class="question">8. คำสั่ง len([1, 2, 3, 4]) จะคืนค่าอะไรออกมา?</div>
+        <div class="options">
+            <input type="radio" name="q8" value="a"> ก. 4<br>
+            <input type="radio" name="q8" value="b"> ข. Error <br>
+            <input type="radio" name="q8" value="c"> ค. 5<br>
+            <input type="radio" name="q8" value="d"> ง. 1
+        </div>
+        <div class="question">9. ในการเขียนโปรแกรม Python การเยื้อง (Indentation) มีความสำคัญอย่างไร?</div>
+        <div class="options">
+            <input type="radio" name="q9" value="a"> ก. เพื่อความสวยงามเท่านั้น<br>
+            <input type="radio" name="q9" value="b"> ข. ใช้กำหนดขอบเขตของบล็อกคำสั่ง (เช่น ใน if หรือ loop) <br>
+            <input type="radio" name="q9" value="c"> ค. ใช้ระบุประเภทของตัวแปร<br>
+            <input type="radio" name="q9" value="d"> ง. ทำให้โปรแกรมทำงานเร็วขึ้น
+        </div>
+        <div class="question">10. ฟังก์ชันใดที่ใช้สำหรับรับค่าข้อความจากผู้ใช้ผ่านคีย์บอร์ด?</div>
+        <div class="options">
+            <input type="radio" name="q10" value="a"> ก. scan()<br>
+            <input type="radio" name="q10" value="b"> ข. get()<br>
+            <input type="radio" name="q10" value="c"> ค. input()<br>
+            <input type="radio" name="q10" value="d"> ง. read()
+        </div>
+
+        <button type="button" onclick="checkAnswers()">ส่งคำตอบ</button>
+    </form>
+
+    <div id="result"></div>
+</div>
+
+<script>
+    function checkAnswers() {
+        let score = 0;
+        const totalQuestions = 10;
+        
+    
+        const q1 = document.querySelector('input[name="q1"]:checked');
+        const q2 = document.querySelector('input[name="q2"]:checked');
+        const q3 = document.querySelector('input[name="q3"]:checked');
+        const q4 = document.querySelector('input[name="q4"]:checked');
+        const q5 = document.querySelector('input[name="q5"]:checked');
+        const q6 = document.querySelector('input[name="q6"]:checked');
+        const q7 = document.querySelector('input[name="q7"]:checked');
+        const q8 = document.querySelector('input[name="q8"]:checked');
+        const q9 = document.querySelector('input[name="q9"]:checked');
+        const q10 = document.querySelector('input[name="q10"]:checked');
+
+        if (q1 && q1.value === "d") score++;
+        if (q2 && q2.value === "c") score++;
+        if (q3 && q3.value === "d") score++;
+        if (q4 && q4.value === "c") score++;
+        if (q5 && q5.value === "b") score++;
+        if (q6 && q6.value === "a") score++;
+        if (q7 && q7.value === "d") score++;
+        if (q8 && q8.value === "a") score++;
+        if (q9 && q9.value === "b") score++;
+        if (q10 && q10.value === "c") score++;
+
+        const resultDiv = document.getElementById('result');
+        resultDiv.innerHTML = "คุณได้คะแนน " + score + " / " + totalQuestions;
+    }
+</script>
+
+</body>
+</html>

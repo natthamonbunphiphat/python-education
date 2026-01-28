@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>บทเรียนที่ 1</title>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Sarabun', sans-serif; 
+            line-height: 1.6;
+            background-color: #f4f4f4;
+        }
+
+        header {
+            background-image: url("background.png"); 
+            background-size: cover;
+            background-position: center center;
+            background-repeat: no-repeat;
+            height: 0;
+            padding-bottom: 22.83%;
+            position: relative;
+        }
+        
+        header h1 {
+            font-size: 2.5em;
+            margin: 0;
+            padding-bottom: 10px;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        nav {
+            background-color: #e059b3; 
+            padding: 10px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            text-align: center;
+        }
+
+        nav ul li {
+            display: inline;
+            margin: 0 15px;
+        }
+
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: bold;
+            padding: 5px 10px;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+
+        nav a:hover {
+            background-color: #a94287; 
+        }
+
+        main {
+            max-width: 1000px;
+            margin: 20px auto;
+            padding: 20px;
+            background: #fff;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            border-radius: 8px;
+        }
+
+        main h2 {
+            color: #d9534f;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+            margin-top: 0;
+        }
+
+        main h3 {
+            color: #5cb85c;
+            margin-top: 25px;
+        }
+
+        .lesson-content {
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .lesson-header {
+            
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid #f0f0f0;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .lesson-header h2 {
+            flex: 1;
+            font-size: 2em;
+            color: #f13f09;
+            min-width: 200px;
+        }
+
+        .lesson-text {
+            font-size: 1.1em;
+            line-height: 1.8;
+            color: #555;
+            margin-bottom: 20px;
+        }
+
+        .lesson-section {
+            background: #f9f9f9;
+            padding: 20px;
+            border-left: 5px solid;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+
+        
+        .lesson-section.section1 {
+            border-left-color: #f5576c; 
+            background: rgba(245, 87, 108, 0.05);
+        }
+
+        .lesson-section h3 {
+            color: #f54510;
+            margin-bottom: 10px;
+            font-size: 1.3em;
+        }
+
+        .lesson-section p {
+            color: #666;
+            line-height: 1.6;
+        }
+        
+        .lesson-section ul {
+            list-style: disc; 
+            margin-left: 20px;
+            padding-left: 0;
+            color: #333; 
+        }
+
+        .lesson-section ul li {
+            margin-bottom: 5px;
+            line-height: 1.5;
+            color: #1a4d00; 
+        }
+        
+        .nav-footer {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .back-btn, .next-btn {
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            font-family: 'Sarabun', sans-serif;
+            text-decoration: none; 
+            display: inline-block;
+            flex-grow: 1;
+            text-align: center;
+        }
+        
+        .back-btn {
+            background: #e059b3;
+        }
+        
+        .back-btn:hover {
+            background: #a94287;
+            transform: scale(1.02);
+        }
+        
+        .next-btn {
+            background: #5cb85c; 
+        }
+
+        .next-btn:hover {
+            background: #3f8f3f;
+            transform: scale(1.02);
+        }
+        
+       
+        .lesson-container {
+            display: flex;
+            gap: 33px; 
+            flex-wrap: wrap; 
+        }
+
+        .lesson-main-content {
+            flex: 3; 
+            min-width: 60%; 
+        }
+
+        .lesson-sidebar {
+            flex: 1; 
+            background-color: #e7a681; 
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            align-self: flex-start; 
+            margin-top: 0;
+        }
+
+        .lesson-sidebar h3 {
+            color: #d63031; 
+            margin-top: 0;
+            padding-bottom: 5px;
+            border-bottom: 2px solid #ce2600;
+            font-size: 1.2em; 
+        }
+
+        @media (max-width: 900px) {
+            .lesson-container {
+                flex-direction: column;
+            }
+            .lesson-main-content,
+            .lesson-sidebar {
+                flex: auto;
+                min-width: 100%;
+                margin-top: 15px;
+            }
+            .lesson-sidebar {
+                margin-top: 15px;
+            }
+            .nav-footer {
+                flex-direction: column;
+            }
+        }
+
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background-color: #333;
+            color: #fff;
+            margin-top: 20px;
+        }
+        .footer-container {
+    display: flex;
+    justify-content: space-between;
+    max-width: 1000px;
+    margin: 0 auto;
+    flex-wrap: wrap;
+}
+
+.footer-column {
+    margin-bottom: 20px;
+    min-width: 100px;
+}
+
+.footer-column h4 {
+    color: #ffffff;
+    margin-bottom: 15px;
+    font-size: 1.1rem;
+}
+
+.footer-column ul {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-column ul li {
+    margin-bottom: 8px;
+    font-size: 0.9rem;
+    color: #cccccc;
+}
+
+.grade-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    font-size: 0.9rem;
+    color: #cccccc;
+}
+
+.footer-logo {
+    max-width: 150px;
+    margin-top: 10px;
+}
+.footer-links {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-links li {
+    margin-bottom: 8px;
+}
+
+.footer-links li a {
+    text-decoration: none; 
+    color: #cccccc;       
+    font-size: 0.9rem;
+    transition: color 0.3s ease; 
+}
+
+
+.footer-links li a:hover {
+    color: #ffffff;     
+    text-decoration: underline; 
+}
+    </style>
+</head>
+<body>
+    <header>
+        <h1></h1>
+    </header>
+    
+    <nav>
+        <ul>
+            
+        </ul>
+    </nav>
+    
+    <main>
+        <div id="lessonContent1" class="lesson-content active">
+            <div class="lesson-header">
+                <h2>วิทยาการคำนวณ วิชาใหม่ที่ทุกคนต้องการเรียน</h2>
+            </div>
+            
+            <p class="lesson-text">
+                วิทยาการคำนวณ วิชาใหม่ที่ทุกคนต้องการเรียน (Computing Science fpr All) ทำไมต้องเรียนวิชาวิทยาการคำนวณ
+                ไม่อยากเป็นโปรแกรมเมอร์ทำไมต้องเรียนเขีบยโปรแกรมด้วย แล้วทำไมต้องเป็นภาษาไพธอน ในเมื่อมีภาษาโปรแกรมให้เลือกมากมายแลัการเขียนโปรแกรมมันยากไปไหมสำหรับเด็ก 
+                มาหาคำตอบให้หายสงสัยกันในบทนี้
+            </p>
+            
+            <div class="lesson-section section1">
+                <h3>สร้างทักษะใหม่ให้เด็กยุคดิจิตอล เพื่อรับมือกับโลกอนาคต</h3>
+                <p>
+                    คนระดับมันสมองจากทั่วโลกต่างเห็นพ้องต้องกันว่า ทักษะทางด้านไอทีและการเขียนโปรแกรมควรจะเป็นเรื่องพื้นฐานของคนทุกอาชีพในโลกแห่งอนาคต
+                    และหากประเทศโดยกระดับความสามารถทางด้านนี้แก่ประชากรในประเทศได้ ก็จะช่วยให้ประเทศมีความมั่นคงทางเศรษฐกิจ แข่งขันกับนานาประเทศได้
+                </p>
+            </div>
+            <div class="lesson-container">
+
+                <div class="lesson-main-content">
+                    
+                    <div class="lesson-section section1">
+                        <h3>แรกรู้จักวิชาวิยาการคำนวณ</h3>
+                        <p>ประเทศชั้นนำของโลกแทบทุกประเทศ ต่างให้ความสำคัญกับวิชาวิทยาการคำนวณ (Computing Science : CS)
+                            อย่างในประเทศสหรัฐอเมริกา ก็มีการประกาศโครงการ
+                            Computing Science For AIl ที่ส่งเสริมให้นักเรียนชาวอเมริกัน ทุกคนมีโอกาสเรียนวิชาวิทยาการคำนวณ เพราะเชื่อว่ามันเป็นทักษะ พื้นฐานที่ทุกคนต้องมีเพื่อรับมือกับโลกอนาคต ทักษะที่ว่าคือ แทนที่เด็กๆ จะใช้งานคอมพิวเตอร์ในฐานะ ’ผู้ใช้‘ เพียงอย่างเดียว แต่เปลี่ยนเป็น ’ผู้สร้าง‘ หรือ ’นวัตกร‘ สู่การสร้างสรรค์นวัตกรรมทางเศรษฐกิจในอนาคต
+                            ในโลกแห่งอนาคต ทุกประเทศต้องก้าวไปสู่โลกดิจิตอล อุปกรณ์เกือบทุกอย่างสามารถสั่งการได้ด้วยระบบคอมพิวเตอร์หรือเป็น Internet of Things (loT) เริ่มเข้าสู่ยุคปัญญาประดิษฐ์
+                            (Artificial Intelligence: AI), Machine Learning, Blockchain
+                            และ Big Data เป็นเรื่องที่คนในยุคต่อไปต้องเข้าใจ และเรื่องที่สำคัญอย่างยิ่งที่ต้องพัฒนาทุกคนให้มีทักษะด้านไอที เพื่อที่จะเอา ตัวรอดได้นั่นเอง และทั้งหมดนี้คือเหตุผลว่า ทำไมถึงต้องเรียนวิชา
+                            วิทยาการคำนวณ
+                            ”Computing Science for Next-Gen“
+                        </p>
+                    </div>
+                    
+                </div> 
+                <div class="lesson-sidebar">
+                    <h3>ใครบ้างต้องเรียนวิชาวิทยาการคำนวณ</h3>
+                    <p style="font-size: 0.95em; color: #333;">
+                        ตั้งแต่เดือนพฤษภาคม พ.ศ. 2561 นักเรียนประถม-มัธยม
+                        ต้องเริ่มเรียนวิชายาการคำนวณโดยจะค่อยๆ ขยายไปจนครอบครุมทุกระดับชั้นปีระหว่าง ป.1-ม.6 ในปี พ.ศ.2563-2564
+                    </p>
+                
+                </div>
+            </div>
+            <div class="lesson-section section1">
+                <h3>'วิทยาการคำนวณ' ต่างจากวิชาเดิมอย่างไร</h3>
+                <p>
+                    วิชาคอมพิวเตอร์ แต่เดิมเน้นการนำเทคโนโลยีสารสนเทศและการสื่อสาร(ICT) ไปใช้ในชีวิตประจำวัน และเรียนการเขียนโปรแกรมตอน ม.1 ขึ้นไป
+                    แต่วิชาวิทยาการคำนวณมีการปรับปรุงเนื้อหาใหม่ โดยมีองค์ประกอบหลัก 3 ส่วนคือ   </p>
+                    <p>
+                    1.วิทยาการคอมพิวเตอร์ (computer Science : CS) คือการแก้ปัญหาอย่างเป็นขั้นตอนและเป็นระบบ </p>
+                    <p>
+                    2.เทคโนโลยีสารสนเทศและการสื่อสาร(Infotmation Communication Technology : ICT) คือ รวบรวมข้อมูล การประมวณผล การนำเสนอ
+                    ข้อมูลหรือสารสนเทศ เพื่อแก้ปัญหาในชีวิตจริง
+                                </p>
+                    <p>
+                    3.การเรียนรู้เรื่องดิจิตอล (Digital Literacy : DL) คือ การใช้เทคโนโลยีสารสารเทศและสื่อสารอย่างปลอดภัยและการเรียนรู้เท่าทันสื่อ
+                    </p>
+                    <p>
+                    วิทยาการคอมพิวเตอร์ เป็นเนื้อหาส่วนที่เกี่ยวข้องกับการคิดแก้ปัญหา และคิดสร้างสรรค์แบบ นักคอมพิวเตอร์ 
+                    โดยใช้ทักษะการคิดเชิงคำนวณประกอบกับการเขียนโปรแกรมคอมพิวเตอร์ นับเป็น 1 ใน 3 ส่วนของวิชาวิทยาการคำนวณ
+                    ส่วนเทคโนโลยีสารสนเทศและการสื่อสาร และการรู้เรื่องดิจิตอลก็ปรับให้ทันสมัย ครอบคลุมการ รักษาข้อมูลส่วนตัว และการรู้เท่าทันสื่อหรือข่าวลวง 
+                    สร้างภูมิคุ้มกันการใช้ชีวิตในโลกยุคที่เปลี่ยนแปลงอย่างรวดเร็วและต้องเผชิญการแข่งขันสูง
+                    </p>
+            </div>
+            <div class="lesson-section section1">
+                <h3>วิชาวิทยาการคำนวณกับการเขียนโปรแกรม</h3>
+            <div style="display: flex; gap: 20px;">
+            <div style="flex: 1;">
+             <h3 style="color: #333;"></h3>
+             <p>เป็นความเข้าใจผิดที่ว่า การบรรจุวิชา
+                วิทยาการคำนวณเข้าไปในหลักสูตรการศึกษาขั้น พื้นฐานในระดับประถมศึกษา และชั้นมัธยมศึกษาเป็นการบังคับให้เด็กทุกคนต้องเรียนเขียน
+                โปรแกรม และก้าวสู่อาชีพโปรแกรมเมอร์ในที่สุดจริงๆ แล้วเรากำลังสร้างเด็กให้คิดอย่างเป็นระบบ มีกระบวนการคิดเชิงวิเคราะห์ รับมือกับปัญหา 
+                ที่มีความซับซ้อนได้ และสามารถแก้ไขปัญหาได้อย่างสร้างสรรค์</p>
+             </div>
+            <div style="flex: 1;">
+            <h3 style="color: #333;"></h3>
+            <p>บ้านเพื่อนให้ไปถึงก่อนค่ำ แต่มีเงินอยู่ไม่มากนักเด็กจะต้องวางแผนว่าจะขึ้นรถเมล์สายใดจึงจะ
+                ประหยัดทั้งเงินและเวลา หรืออาจใช้บัตรคำ เช่นให้เด็กใช้บัตรภาพลูกครกับแผนที่เพื่อวางแผนเดินทางไปบ้านเพื่อน หรือใช้เกมเป็นสื่อการเรียนรู้
+                แบบ Code.org หรือ CodingThailand.org เป็นต้น</p>
+            </div>
+            <div style="flex: 1;">
+            <h3 style="color: #333;"></h3>
+            <p>โดยในระดับประถมนั้น เด็กยังไม่ต้องเรียนเขียนโปรแกรมอะไรเลย ยังไม่ต้องเรียนเรื่องนี้กับคอมพิวเตอร์ 
+                สำหรับเด็กประถมจึงเน้นไป ที่กิจกรรม Unplugged ที่ให้เด็กคิดแก้ปัญหาเช่น ถ้าเด็กจะวางแผนเดินทางจากโรงเรียนไป
+            </div>
+            <div style="flex: 1;">
+            <h3 style="color: #333;"></h3>
+            <p>ส่วนการเขียนโปรแกรมคอมพิวเตอร์ที่ภาษา อังกฤษเรียกว่า Coding หรือ Programming นั้นจะเริ่มต้นในระดับมัธยมเป็นต้นไป แต่ก็ปฏิเสธไม่ได้ว่า 
+            การเรียนวิชาวิทยาการคำนวณเป็นการสร้างเส้นทางสู่อาชีพโปรแกรมเมอร์ อาชีพที่มีอนาคตสดใส ค่าตอบแทนสูง สร้างโอกาสในการทำงานที่ดีของเด็กที่โตมาในยุคดิจิตอล
+            </div>
+            </div>
+            </div>
+            <div class="lesson-section section1">
+                <h3>เป้าหมายของการเรียนวิชาวิทยาการคำนวณ</h3>
+            <p>
+                1. ต้องการพัฒนาผู้เรียนให้ใช้ทักษะการคิดเชิงคำนวณ สามารถคิด วิเคราะห์ แก้ปัญหาอย่างเป็นขั้นตอนและเป็นระบบ</p>
+            <p> 2. เพื่อให้มีทักษะในการค้นหาข้อมูลหรือสารสนเทศ ประเมิน จัดการ วิเคราะห์ สังเคราะห์ และนำสารสนเทศไปใช้ในการแก้ปัญหา</p>
+            <p> 3. เพื่อประยุกต์ใช้ความรู้ด้านวิทยาการคอมพิวเตอร์ สื่อดิจิตอล เทคโนโลยีสารสนเทศและการสื่อสารในการแก้ปัญหาในชีวิตจริง การทำงานร่วมกันอย่างสร้างสรรค์เพื่อประโยชน์ต่อตนเองหรือสังคม</p> 
+            <p> 4. ใช้เทคโนโลยีสารสนเทศและการสื่อสารอย่างปลอดภัย รู้เท่าทัน มีความรับผิดชอบ มีจริยธรรม</p> 
+            </p>
+            </div>
+            <div class="lesson-section section1">
+                <h3>แรกรู้จัก Programming Language และ Python</h3>
+            <b>ภาษาโปรแกรมมิ่งคืออะไร (Programming Language)</b>
+            <p>เนื่องมาจากว่า ในการทำงานของระบบคอมพิวเตอร์นั้น จำเป็นจะต้องมีซอฟต์แวร์เป็นสื่อกลางระหว่างเครื่องคอมพิวเตอร์ (Computer Machine) และยูสเซอร์ (User) ผู้ใช้งาน
+             เพราะทั้งสองฝ่ายไม่สามารถสื่อสารระหว่างกันได้ คำว่า ”ซอฟต์แวร์“ ในที่นี้หมายถึงระบบปฏิบัติการ และโปรแกรม ต่างๆ เกิดจากภาษาโปรแกรมที่ไม่ใช่ภาษาที่มนุษย์ใช้ แต่เป็นภาษาเฉพาะที่ถูกพัฒนาขึ้นมาโดยมนุษย์ซอฟต์แวร์จึงไม่ต่างจากล่ามแปลภาษา
+            ที่ทำให้ตัวเครื่องกับผู้ใช้งานสามารถสื่อสารระหว่างกันได้ </p>
+            <p>กล่าวโดยสรุป ภาษาโปรแกรมคือภาษาที่ออกแบบมาเพื่อสื่อสารชุดคำสั่งไปควบคุมอุปกรณ์ฮาร์ดแวร์ เราใช้ภาษาเหล่านี้ในการสร้างโปรแกรมการใช้งานต่างๆ ขึ้นมา โดยผู้เชี่ยวชาญที่มีความรู้ความเข้าใจภาษาโปรแกรมเป็นอย่างดีที่เราเรียกว่า ”โปรแกรมเมอร์ (Programmer)“</p>
+            <b>ซอฟต์แวร์เกิดขึ้นมาได้อย่างไร</b>
+            <p>ซอฟต์แวร์ถูกสร้างขึ้นมาด้วยภาษาโปรแกรม แต่ภาษาในที่นี้ไม่ได้หมายถึงภาษามนุษย์อย่างที่พวกเรารู้จักกัน แต่เป็นภาษาที่ถูกพัฒนาขึ้นมาโดยเฉพาะ ตัวซอฟต์แวร์เกิดจากการเขียนโปรแกรม (Programming) หรือการโค้ดดิง (Coding) ด้วยภาษาโปรแกรมภาษาใดภาษาหนึ่ง โดยมีผู้เชี่ยวชาญ
+            ด้านการโค้ดดิงคือ โปรแกรมเมอร์และนักพัฒนาซอฟต์แวร์ ที่ทำงานร่วมกันอย่างเป็นระบบจนได้ซอฟต์แวร์สำเร็จรูปเพื่อการใช้งาน</p>
+            <b>ภาษาสำหรับเขียนโปรแกรมมีอะไรบ้าง</b>
+            <p>ภาษาโปรแกรม มีอยู่ด้วยกันมากมายหลาย
+             ภาษาในปัจจุบัน เช่นเดียวกันกับภาษาของมนุษย์ที่มีทั้งภาษาอังกฤษ ภาษาไทย ภาษาจีน ภาษาสเปนฯลฯ ภาษาโปรแกรมก็มีไม่ต่ำกว่า 40 ภาษา ยก
+             ตัวอย่างเช่น Python, Java, C#, Java, JavaScript, PHP, Swift เป็นต้น</p>
+             <div style="text-align: center; margin: 20px 0;">
+        <img src="โปรแกรม.jpg" alt="Programming Languages" style="max-width: 30%; height: auto; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.1);">
+            </div>
+            <b>แล้วทำไมต้องเป็นภาษาไพธอน</b>
+            <p>ไพธอน (Python) เป็นภาษาโปรแกรมที่ใช้เขียนโปรแกรมที่ถือว่าเรียนรู้ง่ายที่สุดแล้วในยุคนี้ และองค์กรชั้นนำระดับโลกอย่าง Google ยังเลือกใช้ภาษานี้
+                 จนกลายเป็นกระแสแพร่หลายได้รับความนิยมไป ทั่วโลกอย่างรวดเร็ว และยังคงเติบโตอย่างต่อเนื่อง มีผลการสำรวจล่าสุดเป็นที่ประจักษ์ว่า ภาษาไพธอน ขึ้นแท่นเป็นอันดับหนึ่ง 
+                แซงหน้าภาษาโปรแกรมทุกตัว ด้วยเพราะมีคุณสมบัติที่เหมาะสำหรับพัฒนาโปรแกรม แอพพลิเคชันในโลกยุคใหม่มากกว่านั่นเอง
+                <p>ณ ปัจจุบันนี้ ภาษาที่กำลังมาแรงที่สุดในยุคคือ ภาษาไพธอน เนื่องจากการสำรวจของ Google Trends (พ.ศ. 2561) พบว่าภาษาไพธอนได้รับความนิยมมากกว่าภาษาจาวา ซึ่งเป็นภาษาที่มีผู้ใช้งานมากที่สุดไปแล้ว</p>
+                <p>สถาบันส่งเสริมการสอนวิทยาศาสตร์และเทคโนโลยี (สสวท.) แนะนำให้สอนเขียนโปรแกรมด้วยภาษาไพธอน ก็เพราะว่าภาษาไพธอนเป็นภาษาที่มีโครงสร้างและรูปแบบคำสั่งที่ไม่ซับซ้อน 
+                เข้าใจง่าย มีความใกล้เคียงกับภาษาอังกฤษที่มนุษย์เราใช้ในการสื่อสารกันมากที่สุด และสามารถนำมาใช้ในการเขียนโปรแกรมที่มีความซับซ้อนได้เช่นเดียวกับภาษาการเขียนโปรแกรมอื่นๆ ส่วนในระดับมหาวิทยาลัย ทั้งในและต่างประเทศ ต่างแนะนำไพธอนเป็นภาษาแรกในการเรียนเขียนโปรแกรม</p>
+            <div class="lesson-sidebar">
+                    <h3>ประเทศไหนเรียน Computing Science บ้าง</h3>
+                    <p style="font-size: 0.95em; color: #333;">
+                        ตั้งประเทศที่บรรจุวิชานี้ไว้ในหลักสูตรระดับชาติแล้ว ได้แก่ฟินแลนด์ สหรัฐอเมริกา อังกฤษ เอสโตเนีย เกาหลีใต้รวมถึงประเทศจีนที่ให้เด็กชั้นมัธยมศึกษาตอนปลายกว่า
+                        40 โรงเรียน ได้เรียนวิชา AI แล้ว
+                    </p>
+                </div>
+                <b>ไพธอนทำอะไรได้บ้าง</b>
+                <p>เหตุที่ภาษาไพธอนได้รับความนิยมอย่างสูงสุด และเติบโตอย่างรวดเร็วที่สุด ก็เพราะมันสามารถ
+                นำไปประยุกต์ใช้ในงานได้อย่างกว้างขวาง และมีแนวโน้มที่จะเติบโตไปเรื่อยๆ ในอนาคต</p>
+                <div style="text-align: center; margin: 30px 0;">
+        <img src="ไพธอน.jpg" alt="Programming Languages" style="max-width: 30%; height: auto; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.1);">
+            </div>
+                </div>
+            </div>
+            <div class="lesson-sidebar">
+                    <h3>สรุปท้ายบท</h3>
+                    <p style="font-size: 0.95em; color: #333;">
+                       การเรียนวิชาวิทยาการคำนวณ ไม่ว่าผู้เรียนจะชอบหรือไม่ชอบก็ตาม แต่อย่างน้อยจะได้ประโยชน์ในเรื่องของการคิด คิดอย่างเป็นระบบ หรือคิดเป็นแก้ปัญหาเป็น นำไปประยุกต์ใช้กับชีวิตประจำวันได้ทันที่ในทุกสาขาอาชีพ
+                        แต่จะได้ประโยชน์มากสำหรับคนที่นำความรู้นี้ไปต่อยอดเรียนในสาขาวิทยาการคอมพิวเตอร์ สาขาวิศวกรรมซอฟต์แวร์ 
+                       หรือสาขาทางไอที ที่ต้องเรียนวิชาเขียนโปรแกรมในระดับที่สูงขึ้นและอาจใช้ความรู้นี้เพื่อทำงานในฐานะโปรแกรมเมอร์หรือนักพัฒนาโปรแกรม ซึ่งเป็นอาชีพที่มีอนาคต และรายได้สูงเป็นอันดับต้นๆ เลยทีเดียว
+                    </p>
+                </div>
+            <div class="nav-footer">
+                <a href="index.html" class="back-btn">⬅️ กลับสู่หน้าหลักบทเรียน</a>
+                <a href="lesson2.html" class="next-btn">บทเรียนถัดไป ➡️</a> 
+            </div> 
+        </div>
+    </main>
+
+    <footer class="site-footer">
+    <div class="footer-container">
+        <div class="footer-column">
+            <h4>บทเรียน</h4>
+            <ul class="footer-links">
+                <li><a href="lesson1.html">วิทยาการคำนวณ วิชาใหม่ที่ทุกคนต้องการเรียน </a></li>
+                <li><a href="lesson2.html">คอมพิวเตอร์เบื้องต้นก่อนเขียนโปรแกรม</a></li>
+                <li><a href="lesson3.html">การเตรียมซอฟต์แวณ์สำหรับระบบคออมพิวเตอร์</a></li>
+                <li><a href="lesson4.html">การเขียนโปรแกรมในรูปแบบคอมพิวเตอร์เข้าใจได้</a></li>
+            </ul>
+        </div>
+        <div class="footer-column contact-info">
+            <strong>ช่องทางการติดต่อ</strong>
+            <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+<div class="contact-info">
+    <a href="https://www.facebook.com/share/1BnGeefrq3/?mibextid=wwXIfr" target="_blank" style="text-decoration: none; color: #1877F2; font-size: 20px;">
+        <i class="fab fa-facebook"></i> ติดตามเราบน Facebook
+    </a>
+</div>
+            <div class="related-sites">
+                <p>โลโก้ผู้จัดทำ</p>
+                <img src="โลโก้.png" alt="SciMath Logo" class="footer-logo">
+            </div>
+        </div>
+    </div>
+</footer>
+
+
+</body>
+</html>
